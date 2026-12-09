@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<!-- saved from url=(0044)http://127.0.0.1:5500/complaint%20track.html -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <!--Bootstrap Integration-->
+    <link href="./Complaint Tracking_files/bootstrap.min.css" rel="stylesheet">
+    <title>Complaint Tracking</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #e8f5e9;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            margin: 80px auto;
+            width: 300px;
+            border-radius: 10px;
+        }
+
+        h2 {
+            color: green;
+        }
+
+        input {
+            padding: 10px;
+            width: 90%;
+            margin: 10px;
+        }
+
+        button {
+            background: green;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Complaint Tracking</h2>
+
+    <p>Enter Your Complaint ID</p>
+
+    <input type="text" id="complaintId" placeholder="Enter Complaint ID">
+
+    <br>
+
+    <button onclick="trackComplaint()">
+        Track Complaint
+    </button>
+
+    <p id="result"></p>
+
+</div>
+
+<script>
+
+function trackComplaint() {
+
+    var id = document.getElementById("complaintId").value;
+
+    if (id == "") {
+        document.getElementById("result").innerHTML =
+        "Please Enter Complaint ID";
+    }
+
+    else if (id == "101") {
+        document.getElementById("result").innerHTML =
+        "Complaint Status: Pending";
+    }
+
+    else if (id == "102") {
+        document.getElementById("result").innerHTML =
+        "Complaint Status: In Progress";
+    }
+
+    else if (id == "103") {
+        document.getElementById("result").innerHTML =
+        "Complaint Status: Resolved";
+    }
+
+    else {
+        document.getElementById("result").innerHTML =
+        "Invalid Complaint ID";
+    }
+}
+
+</script>
+
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+
+
+</body></html>
