@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial scale=1.0">
+<title>Login page of gram agri</title>
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+    body{
+        background:linear-gradient(135deg,#e0eafc 0%,#cfdef3 50%,#90a4ae 100%);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+    }
+    .login-box{
+        width: 600px;
+        background:white;
+        padding:55px 35px;
+        border-radius:20px;
+        box-shadow: 0 15px 35px rgb(0,0,0,0.2),0 5px 15px rgba(0,0,0,0.1);
+        animation: fadeUp 0.5s ease-out;
+    }
+    @keyframes fadeUp{
+        from{opacity:0;transform:translateY(20px);}
+        to{opacity: 1;transform:translateY(0);}
+    }
+    .logo{
+        text-align: center;
+        font-size: 42px;
+        margin-bottom:10px;
+    }
+    h1{
+        text-align: center;
+        color:#246b2b;
+        font-size:26px;
+        margin-bottom: 8px;
+        letter-spacing: -0.5px;
+    }
+     .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+     label {
+    display: block;
+    margin-bottom: 7px;
+    color: #333;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+input {
+    width: 100%;
+    padding: 13px 14px;
+    margin-bottom: 20px;
+    border: 1.5px solid #ddd;
+    border-radius: 10px;
+    font-size: 15px;
+    transition: all 0.25s ease;
+    background: #fafafa;
+}
+
+input:focus {
+    outline: none;
+    border-color: #2e7d32;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(46,125,50,0.12);
+}
+
+.login-btn {
+    width: 100%;
+    padding: 5px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #2e7d32, #1b5e20);
+    color: white;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom:20px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    box-shadow: 0 4px 12px rgba(46,125,50,0.35);
+}
+
+.login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(46,125,50,0.45);
+}
+
+.login-btn:active {
+    transform: translateY(0);
+}
+.forgot{
+    text-align:left;
+    margin-bottom: 20px;
+}
+.forgot a, .signup a {
+    color: #2e7d32;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.forgot a:hover, .signup a:hover {
+    color: #1b5e20;
+    margin-bottom: 20px;
+    text-decoration: underline;
+}
+    </style>
+</head>
+
+<body>
+
+    <div class="login-box">
+
+        <div class="logo">🌾🏛️</div>
+
+        <h1>Gram Agri Governance AI</h1>
+
+        <p class="subtitle">
+            Smart Governance • Agriculture • Rural Development
+        </p>
+
+        <form>
+
+            <label for="email">Email / Mobile Number</label>
+            <input 
+                type="text" 
+                id="email"
+                placeholder="Enter your email or mobile number"
+                required
+            >
+
+            <label for="password">Password</label>
+            <input 
+                type="password" 
+                id="password"
+                placeholder="Enter your password"
+                required
+            >
+
+            <div class="forgot">
+                <a href="#">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="login-btn">
+                Login
+            </button>
+
+        </form>
+
+        <div class="signup">
+            Don't have an account?
+            <a href="account.html">Create Account</a>
+        </div>
+
+    </div>
+
+</body>
+</html>
