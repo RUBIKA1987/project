@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Gram Agri Governance AI</title>
+
+<!-- BOOTSTRAP CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body {
+    font-family: Arial;
+    background: linear-gradient(rgba(0,40,10,0.7),
+    rgba(0,40,10,0.7)),
+    url('https://images.unsplash.com/photo-1500382017468-9049fed747ef');
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.header {
+    background: #14532d;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+.header h1 {
+    font-weight: bold;
+}
+
+.dashboard {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 4px 10px #333;
+}
+
+.dashboard h2 {
+    color: #198754;
+    font-size: 35px;
+    font-weight: bold;
+}
+
+.content {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-top: 25px;
+}
+
+h3 {
+    color: #14532d;
+    font-weight: bold;
+}
+
+.btn-submit {
+    background: #198754;
+    color: white;
+}
+
+.btn-submit:hover {
+    background: #14532d;
+    color: white;
+}
+
+footer {
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<div class="header">
+    <h1>🌾 Gram Agri Governance AI</h1>
+    <p>Smart Village Complaint Management System</p>
+</div>
+
+<div class="container mt-4">
+
+<h2 class="text-center text-white mb-4">
+    Complaint Analysis Dashboard
+</h2>
+
+<!-- DASHBOARD -->
+
+<div class="row g-3">
+
+<div class="col-md-3 col-6">
+<div class="dashboard">
+<h2 id="total">0</h2>
+<p>Total Complaints</p>
+</div>
+</div>
+
+<div class="col-md-3 col-6">
+<div class="dashboard">
+<h2 id="pending">0</h2>
+<p>Pending</p>
+</div>
+</div>
+
+<div class="col-md-3 col-6">
+<div class="dashboard">
+<h2 id="resolved">0</h2>
+<p>Resolved</p>
+</div>
+</div>
+
+<div class="col-md-3 col-6">
+<div class="dashboard">
+<h2 id="high">0</h2>
+<p>High Priority</p>
+</div>
+</div>
+
+</div>
+
+<!-- COMPLAINT FORM -->
+
+<div class="content">
+
+<h3>📝 Farmer Complaint Registration</h3>
+
+<form id="complaintForm">
+
+<div class="mb-3">
+<label class="form-label">Farmer Name</label>
+<input type="text" id="name" class="form-control" required>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Village Name</label>
+<input type="text" id="village" class="form-control" required>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Complaint Category</label>
+
+<select id="category" class="form-select" required>
+<option value="">Select Category</option>
+<option>Water Problem</option>
+<option>Electricity Problem</option>
+<option>Road Problem</option>
+<option>Crop Damage</option>
+<option>Fertilizer Problem</option>
+</select>
+
+</div>
+
+<div class="mb-3">
+<label class="form-label">Complaint Description</label>
+<textarea id="description" class="form-control" rows="3" required></textarea>
+</div>
+
+<button type="submit" class="btn btn-submit">
+Submit Complaint
+</button>
+
+</form>
+</div>
+
+<!-- SEARCH -->
+
+<div class="content">
+
+<h3>🔍 Search Complaints</h3>
+
+<input type="text" id="search"
+class="form-control"
+placeholder="Search by farmer name or village">
+
+</div>
+
+<!-- COMPLAINT TABLE -->
+
+<div class="content">
+
+<h3>📊 Complaint Analysis Report</h3>
+
+<div class="table-responsive">
+
+<table class="table table-bordered table-striped mt-3">
+
+<thead class="table-success">
+<tr>
+<th>ID</th>
+<th>Farmer</th>
+<th>Village</th>
+<th>Category</th>
+<th>Priority</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody id="complaintTable"></tbody>
+
+</table>
+
+</div>
+
+<h5 id="analysis" class="text-success"></h5>
+
+</div>
+
+</div>
+
+<footer>
+🌱 Gram Agri Governance AI | Smart Agriculture Development
+</footer>
+
+<!-- BOOTSTRAP JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+// STORE COMPLAINTS
+
+let complaints = [];
+let count = 1;
+
+// FORM SUBMISSION
+
+document.getElementById("complaintForm")
+.addEventListener("submit", function(event) {
+
+event.preventDefault();
+
+let name = document.getElementById("name").value;
+let village = document.getElementById("village").value;
+let category = document.getElementById("category").value;
+let description = document.getElementById("description").value;
+
+// PRIORITY ANALYSIS
+
+let priority = "Medium";
+
+if(category === "Water Problem" ||
+category === "Crop Damage") {
+    priority = "High";
+}
+
+// CREATE COMPLAINT
+
+let complaint = {
+    id: count++,
+    name: name,
+    village: village,
+    category: category,
+    description: description,
+    priority: priority,
+    status: "Pending"
+};
+
+complaints.push(complaint);
+
+displayComplaints();
+
+document.getElementById("complaintForm").reset();
+
+});
+
+// DISPLAY COMPLAINTS
+
+function displayComplaints() {
+
+let table = document.getElementById("complaintTable");
+
+table.innerHTML = "";
+
+let search = document.getElementById("search").value.toLowerCase();
+
+complaints.forEach(function(c, index) {
+
+if(c.name.toLowerCase().includes(search) ||
+c.village.toLowerCase().includes(search)) {
+
+table.innerHTML += `
+<tr>
+<td>${c.id}</td>
+<td>${c.name}</td>
+<td>${c.village}</td>
+<td>${c.category}</td>
+<td>${c.priority}</td>
+<td>${c.status}</td>
+
+<td>
+<button class="btn btn-success btn-sm"
+onclick="resolveComplaint(${index})"
+${c.status === "Resolved" ? "disabled" : ""}>
+Resolve
+</button>
+</td>
+
+</tr>
+`;
+
+}
+
+});
+
+updateAnalysis();
+
+}
+
+// RESOLVE COMPLAINT
+
+function resolveComplaint(index) {
+
+complaints[index].status = "Resolved";
+
+displayComplaints();
+
+}
+
+// COMPLAINT ANALYSIS
+
+function updateAnalysis() {
+
+let total = complaints.length;
+
+let pending = complaints.filter(
+c => c.status === "Pending"
+).length;
+
+let resolved = complaints.filter(
+c => c.status === "Resolved"
+).length;
+
+let high = complaints.filter(
+c => c.priority === "High"
+).length;
+
+document.getElementById("total").innerText = total;
+
+document.getElementById("pending").innerText = pending;
+
+document.getElementById("resolved").innerText = resolved;
+
+document.getElementById("high").innerText = high;
+
+document.getElementById("analysis").innerText =
+"Analysis: " + total + " complaints received, " +
+pending + " pending, " + resolved +
+" resolved and " + high + " high priority complaints.";
+
+}
+
+// SEARCH FUNCTION
+
+document.getElementById("search")
+.addEventListener("input", displayComplaints);
+
+</script>
+
+</body>
+</html>
+
