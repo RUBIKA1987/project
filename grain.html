@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gram Agri | Smart Grain Storage</title>
+    <link rel="stylesheet" href="grains.css">
+</head>
+<body>
+
+<header>
+    <div class="brand">
+        <div class="logo">🌾</div>
+        <div>
+            <h1>Gram Agri Governance AI</h1>
+            <p>Smart villages · Strong agriculture · Transparent governance</p>
+        </div>
+    </div>
+    <div class="tag">FARMER SERVICES / GRAIN STORAGE</div>
+</header>
+
+<main>
+    <section class="intro">
+        <div>
+            <h2>Smart Grain Storage</h2>
+            <p>Manage farmers, harvest quantities and storage records.</p>
+        </div>
+        <div class="date" id="today"></div>
+    </section>
+
+    <section class="hero">
+        <div class="hero-copy">
+            <span class="kicker">FARM TO STORAGE • LIVE INVENTORY</span>
+            <h2>Every harvest deserves<br><em>a safe place to grow.</em></h2>
+            <p>Record farmer produce and manage community grain inventory.</p>
+            <a href="#storageForm">＋ Add a storage record</a>
+        </div>
+        <div class="hero-img"></div>
+    </section>
+
+    <section class="gallery">
+        <div class="gallery-head">
+            <h3>Explore stored produce</h3>
+            <span>Crop examples from the farm</span>
+        </div>
+
+        <div class="gallery-grid">
+            <article class="crop-photo">
+                <img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=700&q=85" alt="Rice">
+                <div><b>Rice</b><small>Grains & cereals</small></div>
+            </article>
+
+            <article class="crop-photo">
+                <img src="https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=700&q=85" alt="Banana">
+                <div><b>Banana</b><small>Fresh produce</small></div>
+            </article>
+
+            <article class="crop-photo">
+               <img
+  src="https://commons.wikimedia.org/wiki/Special:FilePath/Turmeric%20rhizomes.jpg"
+  alt="Turmeric"
+/>
+                <div><b>Turmeric</b><small>Spices & roots</small></div>
+            </article>
+
+            <article class="crop-photo">
+                <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=700&q=85" alt="Farm">
+                <div><b>Farm produce</b><small>Field to warehouse</small></div>
+            </article>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="stat">
+            <span>⚖️ TOTAL STOCK</span>
+            <strong id="totalStock">0 kg</strong>
+            <small>Combined stored quantity</small>
+        </div>
+
+        <div class="stat">
+            <span>👨‍🌾 FARMER IDs</span>
+            <strong id="farmerCount">0</strong>
+            <small>Unique farmer codes</small>
+        </div>
+
+        <div class="stat">
+            <span>📦 STORAGE ENTRIES</span>
+            <strong id="entryCount">0</strong>
+            <small>Saved records</small>
+        </div>
+
+        <div class="stat">
+            <span>🌱 CROP VARIETIES</span>
+            <strong id="cropCount">0</strong>
+            <small>Different crop types</small>
+        </div>
+    </section>
+
+    <section class="crop-summary">
+        <h3>🌿 Selected crops & stock quantity</h3>
+        <div class="crop-list" id="cropSummary">
+            No crops added yet.
+        </div>
+    </section>
+
+    <div id="notice" class="notice" role="status"></div>
+
+    <section class="layout">
+
+        <div class="panel" id="storageForm">
+            <div class="panel-head">
+                <h3>＋ Add storage details</h3>
+                <p>All fields are required.</p>
+            </div>
+
+            <form class="form" id="form">
+
+                <div class="field">
+                    <label for="farmerName">Farmer full name *</label>
+                    <input id="farmerName" required maxlength="70"
+                        placeholder="e.g. K. Murugan">
+                </div>
+
+                <div class="field">
+                    <label for="farmerCode">Farmer ID / Code *</label>
+                    <input id="farmerCode" required maxlength="24"
+                        placeholder="e.g. FMR-101">
+                </div>
+
+                <div class="field">
+                    <label for="crop">Crop / product type *</label>
+                    <select id="crop" required>
+                        <option value="">Select crop</option>
+                        <option>Rice</option>
+                        <option>Banana</option>
+                        <option>Turmeric</option>
+                        <option>Wheat</option>
+                        <option>Maize</option>
+                        <option>Coconut</option>
+                        <option>Groundnut</option>
+                        <option>Millets</option>
+                        <option>Arecanut</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="field" id="otherBox" style="display:none">
+                    <label for="otherCrop">Enter crop name *</label>
+                    <input id="otherCrop" maxlength="40">
+                </div>
+
+                <div class="field">
+                    <label for="quantity">Quantity (kilograms) *</label>
+                    <input id="quantity" type="number" min="0.01"
+                        step="0.01" required placeholder="e.g. 20">
+                </div>
+
+                <div class="two">
+                    <div class="field">
+                        <label for="storageDate">Storage date *</label>
+                        <input id="storageDate" type="date" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="location">Storage location *</label>
+                        <input id="location" required maxlength="60"
+                            placeholder="Warehouse A">
+                    </div>
+                </div>
+
+                <button class="save" type="submit">
+                    Save storage record →
+                </button>
+
+                <p class="note">
+                    Dashboard totals and records update immediately.
+                </p>
+            </form>
+        </div>
+
+        <div class="panel">
+            <div class="records-head">
+                <div>
+                    <h3>Farmer storage records</h3>
+                    <p>All saved entries appear here.</p>
+                </div>
+
+                <div class="tools">
+                    <input class="search" id="search"
+                        placeholder="Search farmer, ID or crop...">
+                    <button class="export" id="export" type="button">
+                        ↓ CSV
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product image</th>
+                            <th>Farmer</th>
+                            <th>Farmer ID</th>
+                            <th>Crop</th>
+                            <th>Weight</th>
+                            <th>Location</th>
+                            <th>Storage ID</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recordsTable"></tbody>
+                </table>
+
+                <div class="empty" id="empty">
+                    🌾 No storage records yet.<br>
+                    Complete the form and save your first entry.
+                </div>
+            </div>
+
+            <div class="foot">
+                <span id="recordSummary">0 records</span>
+                <span>Saved in this browser</span>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    Gram Agri Governance AI · Smart Grain Storage Management
+</footer>
+
+<script src="grainss.js" defer></script>
+</body>
+</html>
+
