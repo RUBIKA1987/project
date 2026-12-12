@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gram Agri Governance AI - Weather</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #eaf5e5;
+}
+
+/* HEADER */
+header {
+    height: 140px;
+    display: flex;
+    align-items: center;
+    padding: 20px 4%;
+    background: white;
+    border-bottom: 4px solid #176b2b;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.logo-icon {
+    font-size: 75px;
+}
+
+.logo h1 {
+    color: #075c29;
+    font-size: 36px;
+}
+
+.logo p {
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 10px;
+    color: #333;
+}
+
+/* AGRICULTURAL BACKGROUND */
+.main {
+    min-height: 810px;
+    padding: 40px 5%;
+
+    background:
+    linear-gradient(
+        rgba(0,35,5,0.08),
+        rgba(0,35,5,0.08)
+    ),
+    url("village-background.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* WEATHER TITLE */
+.title {
+    width: 90%;
+    margin: 0 auto 45px;
+    padding: 20px;
+
+    text-align: center;
+    color: white;
+    font-size: 32px;
+    font-weight: bold;
+
+    background: linear-gradient(
+        90deg,
+        #006022,
+        #008b35,
+        #006022
+    );
+
+    border: 2px solid #43b85b;
+    border-radius: 15px;
+}
+
+/* MAIN GRID */
+.weather-container {
+    display: grid;
+    grid-template-columns: 1.05fr 0.72fr 1.25fr;
+    gap: 20px;
+    align-items: center;
+}
+
+/* LOCATION CARD */
+.location-box {
+    background: rgba(255,255,255,0.97);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+.location-box h2 {
+    font-size: 23px;
+    margin-bottom: 25px;
+}
+
+select {
+    width: 100%;
+    padding: 16px;
+    font-size: 17px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    background: white;
+}
+
+button {
+    width: 100%;
+    padding: 16px;
+    margin: 20px 0;
+
+    background: linear-gradient(#20b83e,#08752b);
+    color: white;
+    border: none;
+    border-radius: 10px;
+
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #005c22;
+}
+
+.status {
+    text-align: center;
+    color: #08752b;
+    font-size: 14px;
+    font-weight: bold;
+    min-height: 20px;
+}
+
+/* CURRENT WEATHER */
+.current-weather {
+    border-top: 1px solid #ddd;
+    margin-top: 25px;
+    padding: 35px 5px 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.weather-icon {
+    font-size: 90px;
+}
+
+.temperature {
+    font-size: 65px;
+    font-weight: bold;
+    color: #08752b;
+}
+
+.condition {
+    font-size: 20px;
+    margin-top: 8px;
+}
+
+.last-updated {
+    text-align: center;
+    color: #666;
+    font-size: 13px;
+    margin-top: 30px;
+}
+
+/* WEATHER DETAILS */
+.details {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+.detail {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 20px 8px;
+    border-radius: 12px;
+    background: #e6f3fc;
+    border: 1px solid #cce3f4;
+}
+
+.detail:nth-child(2) {
+    background: #e9f5e9;
+    border-color: #cce5ce;
+}
+
+.detail-icon {
+    font-size: 43px;
+}
+
+.detail h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.detail p {
+    font-size: 27px;
+    font-weight: bold;
+}
+
+/* FORECAST */
+.forecast {
+    background: rgba(255,255,255,0.98);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+.forecast h2 {
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.forecast-labels,
+.forecast-item {
+    display: grid;
+    grid-template-columns: 0.8fr 0.8fr 0.65fr 0.65fr 0.75fr;
+    align-items: center;
+    justify-items: center;
+}
+
+.forecast-labels {
+    color: #08752b;
+    font-weight: bold;
+    padding: 12px 0;
+    border-bottom: 2px solid #ddd;
+}
+
+.forecast-item {
+    padding: 16px 0;
+    border-bottom: 1px solid #ddd;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.forecast-item:hover {
+    background: #eaf7e7;
+}
+
+.forecast-item .icon {
+    font-size: 27px;
+}
+
+.forecast-item .max {
+    color: #b51c16;
+}
+
+.forecast-item .min,
+.forecast-item .rain {
+    color: #0066cc;
+}
+
+/* FOOTER */
+footer {
+    background: #005222;
+    color: white;
+    padding: 23px;
+    text-align: center;
+    font-size: 17px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 1100px) {
+    .weather-container {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .forecast {
+        grid-column: span 2;
+    }
+}
+
+@media(max-width: 650px) {
+    header {
+        height: auto;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .logo {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .logo-icon {
+        font-size: 50px;
+    }
+
+    .logo h1 {
+        font-size: 23px;
+    }
+
+    .logo p {
+        font-size: 14px;
+    }
+
+    .main {
+        padding: 20px 3%;
+    }
+
+    .title {
+        width: 100%;
+        font-size: 24px;
+        margin-bottom: 25px;
+    }
+
+    .weather-container {
+        grid-template-columns: 1fr;
+    }
+
+    .forecast {
+        grid-column: span 1;
+        overflow-x: auto;
+    }
+
+    .forecast-labels,
+    .forecast-item {
+        min-width: 340px;
+    }
+
+    .temperature {
+        font-size: 48px;
+    }
+
+    .weather-icon {
+        font-size: 60px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <div class="logo-icon">🌱</div>
+        <div>
+            <h1>Gram Agri Governance AI</h1>
+            <p>Smart Villages, Strong Agriculture</p>
+        </div>
+    </div>
+</header>
+
+<div class="main">
+
+    <div class="title">
+        ☀ Weather Report
+    </div>
+
+    <div class="weather-container">
+
+        <!-- LOCATION AND CURRENT WEATHER -->
+        <div class="location-box">
+
+            <h2>📍 Select Location</h2>
+
+            <select id="location">
+                <option value="Tiruppur">Tiruppur</option>
+                <option value="Coimbatore" selected>Coimbatore</option>
+                <option value="Chennai">Chennai</option>
+                <option value="Madurai">Madurai</option>
+                <option value="Erode">Erode</option>
+                <option value="Salem">Salem</option>
+            </select>
+
+            <button onclick="getWeather()">
+                Get Weather
+            </button>
+
+            <div class="status" id="status">
+                Ready to load weather
+            </div>
+
+            <div class="current-weather">
+                <div class="weather-icon" id="icon">☀️</div>
+
+                <div>
+                    <div class="temperature" id="temp">--°C</div>
+                    <div class="condition" id="condition">Loading...</div>
+                </div>
+            </div>
+
+            <div class="last-updated" id="updated"></div>
+
+        </div>
+
+        <!-- HUMIDITY, WIND AND RAIN -->
+        <div class="details">
+
+            <div class="detail">
+                <div class="detail-icon">💧</div>
+                <div>
+                    <h3>Humidity</h3>
+                    <p id="humidity">--%</p>
+                </div>
+            </div>
+
+            <div class="detail">
+                <div class="detail-icon">💨</div>
+                <div>
+                    <h3>Wind Speed</h3>
+                    <p id="wind">-- km/h</p>
+                </div>
+            </div>
+
+            <div class="detail">
+                <div class="detail-icon">🌧️</div>
+                <div>
+                    <h3>Rainfall</h3>
+                    <p id="rain">-- mm</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 7 DAY FORECAST -->
+        <div class="forecast">
+
+            <h2>🌱 7-Day Forecast</h2>
+
+            <div class="forecast-labels">
+                <span>Day</span>
+                <span>Weather</span>
+                <span>Max</span>
+                <span>Min</span>
+                <span>Rain</span>
+            </div>
+
+            <div id="forecast-list">
+                Loading forecast...
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    © 2026 Gram Agri Governance AI |
+    Smart Weather for Smart Farmers 🌾
+</footer>
+
+<script>
+
+// CITY COORDINATES
+
+const locations = {
+    Tiruppur: {lat:11.1085, lon:77.3411},
+    Coimbatore: {lat:11.0168, lon:76.9558},
+    Chennai: {lat:13.0827, lon:80.2707},
+    Madurai: {lat:9.9252, lon:78.1198},
+    Erode: {lat:11.3410, lon:77.7172},
+    Salem: {lat:11.6643, lon:78.1460}
+};
+
+// WEATHER CONDITION
+
+function getWeatherCondition(code) {
+
+    if(code === 0) return ["Sunny","☀️"];
+    if(code === 1) return ["Mainly Clear","🌤️"];
+    if(code === 2) return ["Partly Cloudy","⛅"];
+    if(code === 3) return ["Cloudy","☁️"];
+    if(code === 45 || code === 48) return ["Foggy","🌫️"];
+    if(code >= 51 && code <= 57) return ["Drizzle","🌦️"];
+    if(code >= 61 && code <= 67) return ["Rain","🌧️"];
+    if(code >= 71 && code <= 77) return ["Snowfall","❄️"];
+    if(code >= 80 && code <= 82) return ["Rain Showers","🌦️"];
+    if(code >= 95) return ["Thunderstorm","⛈️"];
+
+    return ["Weather","🌤️"];
+}
+
+// GET WEATHER
+
+async function getWeather() {
+
+    const city = document.getElementById("location").value;
+    const coordinates = locations[city];
+
+    const status = document.getElementById("status");
+
+    status.innerText = "Fetching live weather...";
+
+    try {
+
+        const url =
+        `https://api.open-meteo.com/v1/forecast?latitude=${coordinates.lat}&longitude=${coordinates.lon}&current=temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum&forecast_days=7&timezone=auto`;
+
+        const response = await fetch(url);
+
+        if(!response.ok) {
+            throw new Error("Weather API unavailable");
+        }
+
+        const data = await response.json();
+
+        // CURRENT WEATHER
+
+        const current = data.current;
+        const weather = getWeatherCondition(current.weather_code);
+
+        document.getElementById("temp").innerText =
+            Math.round(current.temperature_2m) + "°C";
+
+        document.getElementById("condition").innerText =
+            weather[0];
+
+        document.getElementById("icon").innerText =
+            weather[1];
+
+        document.getElementById("humidity").innerText =
+            current.relative_humidity_2m + "%";
+
+        document.getElementById("wind").innerText =
+            current.wind_speed_10m + " km/h";
+
+        document.getElementById("rain").innerText =
+            current.precipitation + " mm";
+
+        document.getElementById("updated").innerText =
+            "Weather data: " +
+            new Date(current.time).toLocaleString();
+
+        // SEVEN DAY FORECAST
+
+        const daily = data.daily;
+
+        let forecastHTML = "";
+
+        for(let i = 0; i < 7; i++) {
+
+            const date = new Date(daily.time[i] + "T12:00:00");
+
+            const day = i === 0 ? "Today" :
+                date.toLocaleDateString("en-US",
+                {weekday:"short"});
+
+            const forecastWeather =
+                getWeatherCondition(daily.weather_code[i]);
+
+            const maxTemp =
+                Math.round(daily.temperature_2m_max[i]);
+
+            const minTemp =
+                Math.round(daily.temperature_2m_min[i]);
+
+            const rainfall =
+                daily.precipitation_sum[i];
+
+            forecastHTML += `
+                <div class="forecast-item">
+                    <span>${day}</span>
+                    <span class="icon">${forecastWeather[1]}</span>
+                    <span class="max">${maxTemp}°C</span>
+                    <span class="min">${minTemp}°C</span>
+                    <span class="rain">${rainfall} mm</span>
+                </div>
+            `;
+        }
+
+        document.getElementById("forecast-list").innerHTML =
+            forecastHTML;
+
+        status.innerText =
+            "✓ Live weather loaded for " + city;
+
+    }
+
+    catch(error) {
+
+        status.innerText =
+            "Unable to load weather. Check your internet connection.";
+
+        console.error(error);
+    }
+}
+
+// DEFAULT WEATHER
+
+window.onload = function() {
+    getWeather();
+};
+
+// REFRESH EVERY 10 MINUTES
+
+setInterval(getWeather, 10 * 60 * 1000);
+
+</script>
+
+</body>
+</html>
