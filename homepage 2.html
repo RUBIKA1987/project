@@ -1,0 +1,1085 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gram Agri Governance AI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* ================= COMMON STYLES ================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'DM Sans', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+}
+
+/* ==================================================
+   1. HOMEPAGE
+================================================== */
+
+#homePage {
+    --forest: #123c29;
+    --leaf: #a8d66d;
+
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    color: white;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(5,34,22,.93) 0%,
+            rgba(8,48,29,.78) 48%,
+            rgba(8,48,29,.32) 100%
+        ),
+        url("greenery-background.jpg") center/cover no-repeat;
+}
+
+.hp-nav {
+    min-height: 88px;
+    padding: 13px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: rgba(5,31,20,.42);
+    border-bottom: 1px solid rgba(255,255,255,.16);
+    backdrop-filter: blur(12px);
+}
+
+.hp-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.hp-brand img {
+    width: 62px;
+    height: 62px;
+    object-fit: contain;
+    background: white;
+    border-radius: 13px;
+    padding: 3px;
+}
+
+.hp-brand-text {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 1.1px;
+    line-height: 1.5;
+}
+
+.hp-brand-text span {
+    display: block;
+    color: #a8d66d;
+    font-size: 11px;
+    letter-spacing: 2.5px;
+}
+
+.hp-nav-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.hp-nav-label {
+    color: rgba(255,255,255,.8);
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.hp-login {
+    padding: 12px 25px;
+    color: white;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,.65);
+    border-radius: 30px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.hp-login:hover {
+    background: white;
+    color: #123c29;
+}
+
+.hp-hero {
+    flex: 1;
+    width: 100%;
+    max-width: 1450px;
+    margin: auto;
+    padding: 75px 8% 65px;
+    display: flex;
+    align-items: center;
+}
+
+.hp-content {
+    max-width: 850px;
+}
+
+.hp-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: #d7efae;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+}
+
+.hp-eyebrow::before {
+    content: "";
+    width: 38px;
+    height: 2px;
+    background: #d7efae;
+}
+
+.hp-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 6vw, 76px);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -.8px;
+    margin-bottom: 20px;
+    text-shadow: 0 4px 25px rgba(0,0,0,.25);
+}
+
+.hp-title span {
+    color: #b8e47b;
+    display: block;
+    font-family: inherit;
+}
+
+.hp-divider {
+    width: 100px;
+    height: 4px;
+    border-radius: 5px;
+    margin: 25px 0;
+    background: linear-gradient(
+        90deg,
+        #ff9933 0 33%,
+        white 33% 66%,
+        #138808 66% 100%
+    );
+}
+
+.hp-subtitle {
+    font-size: clamp(18px, 2vw, 24px);
+    font-weight: 600;
+    color: #f2f7e8;
+    margin-bottom: 15px;
+}
+
+.hp-description {
+    max-width: 680px;
+    color: rgba(255,255,255,.85);
+    font-size: 15px;
+    line-height: 1.95;
+    margin-bottom: 32px;
+}
+
+.hp-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: center;
+}
+
+.hp-primary {
+    padding: 16px 31px;
+    background: #b9df7c;
+    color: #153b27;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: .7px;
+    cursor: pointer;
+    transition: .3s;
+    box-shadow: 0 9px 25px rgba(0,0,0,.2);
+}
+
+.hp-primary:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+.hp-secondary {
+    padding: 15px 27px;
+    background: rgba(255,255,255,.09);
+    color: white;
+    border: 1px solid rgba(255,255,255,.55);
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.hp-secondary:hover {
+    background: white;
+    color: #123c29;
+}
+
+.hp-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    margin-top: 55px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,.25);
+}
+
+.hp-feature {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-right: 27px;
+    margin-right: 27px;
+    border-right: 1px solid rgba(255,255,255,.25);
+}
+
+.hp-feature:last-child {
+    border: none;
+}
+
+.hp-feature-icon {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    background: rgba(185,223,124,.16);
+    border: 1px solid rgba(185,223,124,.4);
+    border-radius: 50%;
+    font-size: 18px;
+}
+
+.hp-feature strong {
+    display: block;
+    font-size: 12px;
+    color: white;
+}
+
+.hp-feature small {
+    display: block;
+    margin-top: 3px;
+    font-size: 10px;
+    color: rgba(255,255,255,.7);
+}
+
+.hp-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    padding: 17px 7%;
+    background: rgba(3,25,16,.7);
+    border-top: 1px solid rgba(255,255,255,.15);
+    color: rgba(255,255,255,.75);
+    font-size: 11px;
+    letter-spacing: .5px;
+}
+
+.hp-footer strong {
+    color: #c4e798;
+}
+
+
+/* ==================================================
+   2. LOGIN PAGE
+================================================== */
+
+#loginPage {
+    min-height: 100vh;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+
+    background:
+        linear-gradient(
+            rgba(5,45,24,.7),
+            rgba(5,45,24,.75)
+        ),
+        url("greenery-background.jpg") center/cover no-repeat;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 420px;
+    background: white;
+    color: #243526;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 15px 45px rgba(0,0,0,.3);
+    text-align: center;
+}
+
+.login-container img {
+    width: 115px;
+    height: 115px;
+    object-fit: contain;
+    margin-bottom: 12px;
+}
+
+.login-container h2 {
+    color: #205b31;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.login-container p {
+    color: #777;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.login-container input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 17px;
+    border: 1px solid #d5dfd5;
+    border-radius: 9px;
+    outline: none;
+    font-size: 14px;
+}
+
+.login-container input:focus {
+    border-color: #39844b;
+}
+
+.login-container button {
+    width: 100%;
+    padding: 14px;
+    background: #24733b;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.login-container button:hover {
+    background: #16542a;
+}
+
+.login-container a {
+    color: #24733b;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.login-bottom {
+    margin-top: 20px;
+    font-size: 13px;
+}
+
+
+/* ==================================================
+   3. DASHBOARD
+================================================== */
+
+#dashboardPage {
+    display: none;
+    min-height: 100vh;
+    background: #f1f6ed;
+    color: #243526;
+}
+
+.dashboard-header {
+    background: #205b31;
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.dashboard-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.dashboard-brand img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    background: white;
+    border-radius: 10px;
+    padding: 3px;
+}
+
+.dashboard-header button {
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.dashboard-content {
+    padding: 40px 6%;
+}
+
+.dashboard-content h2 {
+    font-size: 30px;
+    color: #205b31;
+}
+
+.dashboard-content > p {
+    color: #667466;
+    margin: 8px 0 30px;
+}
+
+.module-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(220px, 1fr)
+    );
+    gap: 22px;
+}
+
+.module-card {
+    background: white;
+    padding: 28px 20px;
+    border-radius: 16px;
+    box-shadow: 0 5px 18px rgba(0,0,0,.07);
+    text-align: center;
+    cursor: pointer;
+    transition: .3s;
+    border: 1px solid #e5eee2;
+}
+
+.module-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0,0,0,.12);
+}
+
+.module-icon {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.module-card h3 {
+    color: #205b31;
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.module-card p {
+    font-size: 13px;
+    color: #778477;
+}
+
+
+/* ==================================================
+   4. MODULE PAGE
+================================================== */
+
+#modulePage {
+    display: none;
+    min-height: 100vh;
+    background: white;
+    color: #243526;
+}
+
+.module-toolbar {
+    background: #205b31;
+    color: white;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.module-toolbar button {
+    padding: 9px 17px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+#moduleFrame {
+    width: 100%;
+    height: calc(100vh - 58px);
+    border: none;
+}
+
+
+/* ==================================================
+   5. RESPONSIVE DESIGN
+================================================== */
+
+@media(max-width: 700px) {
+
+    .hp-nav {
+        padding: 12px 5%;
+    }
+
+    .hp-brand img {
+        width: 48px;
+        height: 48px;
+    }
+
+    .hp-brand-text {
+        font-size: 11px;
+    }
+
+    .hp-nav-label {
+        display: none;
+    }
+
+    .hp-hero {
+        padding: 60px 7%;
+    }
+
+    .hp-title {
+        font-size: clamp(39px, 10vw, 58px);
+    }
+
+    .hp-features {
+        gap: 18px;
+    }
+
+    .hp-feature {
+        border: none;
+        padding: 0;
+        margin: 0;
+        width: 100%;
+    }
+
+    .hp-footer {
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+@media(max-width: 500px) {
+
+    .login-container {
+        padding: 28px 20px;
+    }
+
+    .dashboard-content {
+        padding: 25px 5%;
+    }
+
+    .dashboard-content h2 {
+        font-size: 24px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- ==================================================
+     HOMEPAGE
+================================================== -->
+
+<section id="homePage">
+
+    <nav class="hp-nav">
+
+        <div class="hp-brand">
+
+            <img src="logo.png"
+                 alt="Gram Agri Governance AI Logo">
+
+            <div class="hp-brand-text">
+                GRAM AGRI GOVERNANCE AI
+                <span>SMART RURAL DEVELOPMENT</span>
+            </div>
+
+        </div>
+
+        <div class="hp-nav-right">
+
+            <span class="hp-nav-label">
+                Technology for Rural Transformation
+            </span>
+
+            <button class="hp-login"
+                    onclick="showLogin()">
+                LOGIN →
+            </button>
+
+        </div>
+
+    </nav>
+
+
+    <main class="hp-hero">
+
+        <div class="hp-content">
+
+            <div class="hp-eyebrow">
+                Empowering Rural India
+            </div>
+
+            <h1 class="hp-title">
+                GRAM AGRI
+                <span>GOVERNANCE AI</span>
+            </h1>
+
+            <div class="hp-divider"></div>
+
+            <h2 class="hp-subtitle">
+                Building Smarter Villages.
+                Growing a Stronger Nation.
+            </h2>
+
+            <p class="hp-description">
+                A smart digital platform bringing agriculture,
+                technology and village governance together.
+                Supporting farmers, strengthening rural services
+                and creating better opportunities for every village
+                through intelligent and accessible solutions.
+            </p>
+
+            <div class="hp-actions">
+
+                <button class="hp-primary"
+                        onclick="showLogin()">
+                    GET STARTED &nbsp; →
+                </button>
+
+                <button class="hp-secondary"
+                        onclick="document.getElementById('hpFeatures').scrollIntoView({behavior:'smooth'})">
+                    EXPLORE OUR VISION
+                </button>
+
+            </div>
+
+
+            <div class="hp-features" id="hpFeatures">
+
+                <div class="hp-feature">
+
+                    <div class="hp-feature-icon">🌾</div>
+
+                    <div>
+                        <strong>SMART AGRICULTURE</strong>
+                        <small>Supporting our farmers</small>
+                    </div>
+
+                </div>
+
+
+                <div class="hp-feature">
+
+                    <div class="hp-feature-icon">🏛️</div>
+
+                    <div>
+                        <strong>TRANSPARENT GOVERNANCE</strong>
+                        <small>Connecting village services</small>
+                    </div>
+
+                </div>
+
+
+                <div class="hp-feature">
+
+                    <div class="hp-feature-icon">🌱</div>
+
+                    <div>
+                        <strong>DEVELOPED VILLAGES</strong>
+                        <small>Building a better tomorrow</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <footer class="hp-footer">
+
+        <span>
+            <strong>GRAM AGRI GOVERNANCE AI</strong>
+            | Technology for Every Village
+        </span>
+
+        <span>
+            BETTER POLICIES • PROSPEROUS FARMS • DEVELOPED VILLAGES
+        </span>
+
+    </footer>
+
+</section>
+
+
+
+<!-- ==================================================
+     LOGIN PAGE
+================================================== -->
+
+<section id="loginPage">
+
+    <div class="login-container">
+
+        <img src="logo.png" alt="Project Logo">
+
+        <h2>Welcome Back!</h2>
+
+        <p>Login to access Gram Agri Governance AI</p>
+
+        <form id="loginForm">
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your email"
+                required
+            >
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                required
+            >
+
+            <button type="submit">
+                LOGIN
+            </button>
+
+        </form>
+
+        <div class="login-bottom">
+
+            Don't have an account?
+
+            <a href="account.html">
+                Create Account
+            </a>
+
+            <br><br>
+
+            <a href="#" onclick="showHome(); return false;">
+                ← Back to Home
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ==================================================
+     DASHBOARD
+================================================== -->
+
+<section id="dashboardPage">
+
+    <header class="dashboard-header">
+
+        <div class="dashboard-brand">
+
+            <img src="logo.png" alt="Project Logo">
+
+            <h3>GRAM AGRI GOVERNANCE AI</h3>
+
+        </div>
+
+        <button onclick="logout()">
+            Logout
+        </button>
+
+    </header>
+
+
+    <div class="dashboard-content">
+
+        <h2>Welcome to Your Dashboard</h2>
+
+        <p>Select a module to continue.</p>
+
+
+        <div class="module-grid">
+
+
+            <div class="module-card"
+                 onclick="openModule('account.html')">
+
+                <div class="module-icon">👤</div>
+
+                <h3>Account</h3>
+
+                <p>Manage your account details</p>
+
+            </div>
+
+
+            <div class="module-card"
+                 onclick="openModule('index1.html')">
+
+                <div class="module-icon">🏡</div>
+
+                <h3>Village Home</h3>
+
+                <p>Explore village information</p>
+
+            </div>
+
+
+            <div class="module-card"
+                 onclick="openModule('weather1.html')">
+
+                <div class="module-icon">🌦️</div>
+
+                <h3>Weather Report</h3>
+
+                <p>View weather information</p>
+
+            </div>
+
+
+            <div class="module-card"
+                 onclick="openModule('grain.html')">
+
+                <div class="module-icon">🌾</div>
+
+                <h3>Grain Storage</h3>
+
+                <p>Manage grain storage details</p>
+
+            </div>
+
+
+            <div class="module-card"
+                 onclick="openModule('7.html')">
+
+                <div class="module-icon">📝</div>
+
+                <h3>Complaint Box</h3>
+
+                <p>Submit village complaints</p>
+
+            </div>
+
+
+            <div class="module-card"
+                 onclick="openModule('complaint tracking2.html')">
+
+                <div class="module-icon">📋</div>
+
+                <h3>Complaint Tracking</h3>
+
+                <p>Track complaint status</p>
+
+            </div>
+
+
+            <div class="module-card"
+                 onclick="openModule('complaint analysis.html')">
+
+                <div class="module-icon">📊</div>
+
+                <h3>Complaint Analysis</h3>
+
+                <p>Analyze complaint reports</p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ==================================================
+     MODULE PAGE
+================================================== -->
+
+<section id="modulePage">
+
+    <div class="module-toolbar">
+
+        <strong id="moduleTitle">
+            Project Module
+        </strong>
+
+        <button onclick="backToDashboard()">
+            ← Dashboard
+        </button>
+
+    </div>
+
+    <iframe
+        id="moduleFrame"
+        title="Project Module">
+    </iframe>
+
+</section>
+
+
+
+<!-- ==================================================
+     JAVASCRIPT
+================================================== -->
+
+<script>
+
+/* Hide all sections */
+
+function hideAllPages() {
+
+    document.getElementById("homePage").style.display = "none";
+
+    document.getElementById("loginPage").style.display = "none";
+
+    document.getElementById("dashboardPage").style.display = "none";
+
+    document.getElementById("modulePage").style.display = "none";
+
+}
+
+
+/* Show homepage */
+
+function showHome() {
+
+    hideAllPages();
+
+    document.getElementById("homePage").style.display = "flex";
+
+}
+
+
+/* Show login page */
+
+function showLogin() {
+
+    hideAllPages();
+
+    document.getElementById("loginPage").style.display = "flex";
+
+}
+
+
+/* Show dashboard */
+
+function showDashboard() {
+
+    hideAllPages();
+
+    document.getElementById("dashboardPage").style.display = "block";
+
+}
+
+
+/* Open selected module */
+
+function openModule(file) {
+
+    hideAllPages();
+
+    document.getElementById("moduleTitle").textContent =
+        file.replace(".html", "").replace(/[-_]/g, " ");
+
+    document.getElementById("moduleFrame").src = encodeURI(file);
+
+    document.getElementById("modulePage").style.display = "block";
+
+}
+
+
+/* Back to dashboard */
+
+function backToDashboard() {
+
+    document.getElementById("moduleFrame").src = "about:blank";
+
+    showDashboard();
+
+}
+
+
+/* Logout */
+
+function logout() {
+
+    sessionStorage.removeItem("gramAgriLoggedIn");
+
+    document.getElementById("moduleFrame").src = "about:blank";
+
+    document.getElementById("loginForm").reset();
+
+    showHome();
+
+}
+
+
+/* Login form submission */
+
+document.getElementById("loginForm").addEventListener(
+    "submit",
+    function(event) {
+
+        event.preventDefault();
+
+        const email =
+            document.getElementById("email").value.trim();
+
+        const password =
+            document.getElementById("password").value.trim();
+
+        if (email !== "" && password !== "") {
+
+            sessionStorage.setItem(
+                "gramAgriLoggedIn",
+                "true"
+            );
+
+            showDashboard();
+
+        }
+
+    }
+);
+
+
+/* Initial page */
+
+showHome();
+
+</script>
+
+</body>
+</html>
